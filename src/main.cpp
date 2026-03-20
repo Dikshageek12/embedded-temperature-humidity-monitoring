@@ -23,32 +23,49 @@
 // Create a DHT object using the defined pin and sensor type
 
 void setup() {
-
     // TODO 4:
     // Initialize Serial communication (9600 baud rate)
+    Serial.begin(9600);
 
     // TODO 5:
     // Initialize the DHT sensor
+    dht.begin();
 
     // TODO 6:
     // Print a system initialization message
+    Serial.println("System Initialized: DHT11 Sensor Ready");
 }
 
 void loop() {
-
     // TODO 7:
     // Read humidity value from sensor
+    float humidity = dht.readHumidity();
 
     // TODO 8:
     // Read temperature value from sensor
+    float temperature = dht.readTemperature();
 
     // TODO 9:
     // Check if either reading failed using isnan()
     // If failed, print error message and return
+    if (isnan(humidity) || isnan(temperature)) {
+        Serial.println("Error: Failed to read from DHT11 sensor!");
+        return;
+    }
 
     // TODO 10:
     // Print formatted temperature and humidity values
+    Serial.print("Humidity: ");
+    Serial.print(humidity);
+    Serial.print(" % | ");
+
+    Serial.print("Temperature: ");
+    Serial.print(temperature);
+    Serial.println(" °C");
 
     // TODO 11:
     // Add a 2-second delay before next reading
+    delay(2000);
+
+   
 }
